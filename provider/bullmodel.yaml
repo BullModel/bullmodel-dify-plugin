@@ -1,0 +1,122 @@
+identity:
+  author: bullmodel
+  name: bullmodel
+  label:
+    en_US: BullModel
+    zh_Hans: BullModel
+  description:
+    en_US: Unified AI model API gateway for 240+ LLMs via one endpoint.
+    zh_Hans: 统一 AI 大模型 API 网关，一个接口直连 240+ 主流模型。
+  icon: bullmodel_small.png
+background: "#0F172A"
+configurate_methods:
+  - predefined-model
+  - customizable-model
+extra:
+  python:
+    source: provider/bullmodel.py
+    provider_source: provider/bullmodel.py
+    model_sources:
+      - "models/llm/llm.py"
+help:
+  title:
+    en_US: Get your API key from BullModel Console
+    zh_Hans: 前往 BullModel 控制台获取 API Key
+  url:
+    en_US: https://www.bullmodel.com/console/sign-in
+    zh_Hans: https://www.bullmodel.com/console/sign-in
+supported_model_types:
+  - llm
+icon_large:
+  en_US: bullmodel_large.png
+  zh_Hans: bullmodel_large.png
+icon_small:
+  en_US: bullmodel_small.png
+  zh_Hans: bullmodel_small.png
+label:
+  en_US: BullModel
+  zh_Hans: BullModel
+model_credential_schema:
+  credential_form_schemas:
+    - variable: api_key
+      label:
+        en_US: API Key
+        zh_Hans: API 密钥
+      type: secret-input
+      required: true
+      placeholder:
+        en_US: Enter your BullModel API Key
+        zh_Hans: 输入您的 BullModel API Key
+    - variable: mode
+      label:
+        en_US: Completion mode
+        zh_Hans: 对话类型
+      type: select
+      required: false
+      default: chat
+      options:
+        - label:
+            en_US: Chat
+            zh_Hans: 对话
+          value: chat
+        - label:
+            en_US: Completion
+            zh_Hans: 补全
+          value: completion
+      placeholder:
+        en_US: Select completion mode
+        zh_Hans: 选择对话类型
+      show_on:
+        - variable: __model_type
+          value: llm
+    - variable: context_size
+      label:
+        en_US: Model context size
+        zh_Hans: 模型上下文长度
+      required: true
+      type: text-input
+      default: "128000"
+      placeholder:
+        en_US: Enter model context size
+        zh_Hans: 输入模型上下文长度
+      show_on:
+        - variable: __model_type
+          value: llm
+    - variable: max_tokens_to_sample
+      label:
+        en_US: Upper bound for max tokens
+        zh_Hans: 最大输出 Token 上限
+      default: "8192"
+      type: text-input
+      show_on:
+        - variable: __model_type
+          value: llm
+  model:
+    label:
+      en_US: Model Name
+      zh_Hans: 模型名称
+    placeholder:
+      en_US: Enter full model name (e.g. claude-sonnet-4.6)
+      zh_Hans: 输入完整模型名（例如 claude-sonnet-4.6）
+models:
+  llm:
+    position: models/llm/_position.yaml
+    predefined:
+      - models/llm/anthropic/*.yaml
+      - models/llm/openai/*.yaml
+      - models/llm/gemini/*.yaml
+      - models/llm/deepseek/*.yaml
+      - models/llm/qwen/*.yaml
+      - models/llm/x-ai/*.yaml
+provider: bullmodel
+provider_credential_schema:
+  credential_form_schemas:
+    - variable: api_key
+      label:
+        en_US: API Key
+        zh_Hans: API 密钥
+      type: secret-input
+      required: true
+      placeholder:
+        en_US: Enter your BullModel API Key
+        zh_Hans: 输入您的 BullModel API Key

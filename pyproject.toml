@@ -1,0 +1,12 @@
+[project]
+name = "bullmodel"
+version = "1.0.0"
+description = "BullModel AI model provider plugin for Dify (240+ LLMs via one OpenAI-compatible API)."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "dify_plugin>=0.10.0,<0.12.0",
+    "openai>=1.60.0,<3.0.0",
+    "pyyaml>=6.0.2,<7.0.0",
+    "tiktoken>=0.8.0,<1.0.0",
+]
